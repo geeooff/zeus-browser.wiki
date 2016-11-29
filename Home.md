@@ -1,21 +1,3 @@
-# Requirements
-1. Linux (because of hard-coded things)
-1. [NGINX](https://nginx.org/en/) with [secure link](http://nginx.org/en/docs/http/ngx_http_secure_link_module.html) module
-2. [PHP](http://www.php.net)
-3. [MediaInfo](https://sourceforge.net/projects/mediainfo)
-
-Under Linux Debian 8.6 _jessie_, these packages will do the job: `nginx-extras`, `php5-fpm` and `mediainfo`.
-
-# Installation
-Actually, you have to reserve root paths to serve files. It basically _works_, but needs **improvements**.
-
-* `/dl` : index.php and configuration files (basic auth enabled)
-* `/dl-res`: Web assets (images, css, fonts...) (basic auth enabled)
-* `/dl-guest`: Web download root for guest user (basic auth enabled)
-* `/dl-admin`: Web download root for administrator (basic auth enabled)
-* `/dl-guest-link`: Direct download root for guest user using secure links (basic auth disabled)
-* `/dl-admin-link`: Direct download root for administrator using secure links (basic auth disabled)
-
 ## NGINX
 ```
 server {
@@ -58,8 +40,8 @@ server {
 	}
 
 	location /dl-guest {
-		auth_basic                  "Bitches Authentication";
-		auth_basic_user_file        /etc/nginx/passwd/zeus.smartgeek.net-guests;
+		auth_basic                  "Zeus Browser Authentication";
+		auth_basic_user_file        /etc/nginx/passwd/zeusbrowser-guests;
 
 		autoindex                   on;
 		autoindex_exact_size        off;
