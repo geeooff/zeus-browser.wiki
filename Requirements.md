@@ -5,6 +5,8 @@
 4. [MediaInfo](https://sourceforge.net/projects/mediainfo)
 5. Media files
 
+Under Linux Debian 8.6 _jessie_, these packages will do the job: `nginx-extras`, `php5-fpm` and `mediainfo`.
+
 # Development requirements
 1. Node.js
 2. Text editor
